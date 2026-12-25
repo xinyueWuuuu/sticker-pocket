@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cute Miniature Scene Cottage Sticker Icon -->
+    <path
+        android:fillColor="#DF7356"
+        android:pathData="M54,24 L26,48 L33,48 L33,78 C33,80.2 34.8,82 37,82 L71,82 C73.2,82 75,80.2 75,78 L75,48 L82,48 Z" />
+    <path
+        android:fillColor="#FAF6F0"
+        android:pathData="M46,58 L62,58 C63.1,58 64,58.9 64,60 L64,82 L44,82 L44,60 C44,58.9 44.9,58 46,58 Z" />
+    <path
+        android:fillColor="#F7D488"
+        android:pathData="M54,37 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+</vector>

@@ -1,0 +1,3790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6F0" />
+  <title>贴纸小窝 · 造景贴纸收纳与抖音订单导入</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --bg-elevated: #FFFFFF;
+      --bg-soft: #F3ECE2;
+      --ink: #2E2925;
+      --ink-secondary: #6E655E;
+      --ink-muted: #9E948B;
+      --primary: #DF7356;
+      --primary-soft: #FCECE7;
+      --primary-dark: #C2593D;
+      --green: #4F8A75;
+      --green-soft: #E5F2ED;
+      --amber: #D98A2B;
+      --amber-soft: #FDF2E0;
+      --red: #D94E4E;
+      --red-soft: #FDEAEA;
+      --purple: #7C68A6;
+      --purple-soft: #EFEBF7;
+      --douyin-bg: #1E1B24;
+      --douyin-cyan: #25F4EE;
+      --douyin-pink: #FE2C55;
+      --border: #EAE1D5;
+      --shadow-sm: 0 2px 8px rgba(62, 45, 30, 0.05);
+      --shadow-md: 0 8px 24px rgba(62, 45, 30, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "OPPO Sans", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overscroll-behavior-y: none;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      font-family: inherit;
+    }
+
+    /* Top App Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: calc(var(--safe-top) + 12px) 16px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #E88267, #D45F42);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 3px 10px rgba(223, 115, 86, 0.28);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-stat-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-soft);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .mini-stat-pill.online {
+      background: var(--green-soft);
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    .mini-stat-pill.offline {
+      background: var(--red-soft);
+      color: var(--red);
+      cursor: pointer;
+    }
+
+    .mini-stat-pill.alert {
+      background: var(--amber-soft);
+      color: var(--amber);
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .main-content {
+      padding: 12px 14px calc(92px + var(--safe-bottom));
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Douyin Order Import Entry Card */
+    .douyin-import-bar {
+      background: linear-gradient(135deg, #25212E 0%, #382B3C 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 5px 16px rgba(37, 33, 46, 0.18);
+      cursor: pointer;
+    }
+
+    .douyin-import-bar:active {
+      transform: scale(0.99);
+    }
+
+    .douyin-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .douyin-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      border: 1px solid rgba(37, 244, 238, 0.35);
+    }
+
+    .douyin-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .douyin-tag {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FE2C55, #FF6680);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .douyin-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .douyin-cta {
+      background: #FFF;
+      color: #25212E;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Search & Filters */
+    .search-bar-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-box {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 30px 9px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .chip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .filter-chip.brand-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .filter-chip.tag-chip.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    /* Collection Grid */
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-top: 6px;
+    }
+
+    .sticker-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .sticker-card {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .sticker-card:active {
+      transform: scale(0.985);
+    }
+
+    .card-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--bg-soft);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sticker-grid.single-col .card-thumb {
+      aspect-ratio: 16 / 11;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .placeholder-art {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      gap: 4px;
+      font-size: 11px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .placeholder-art span.emoji {
+      font-size: 30px;
+    }
+
+    .photo-count-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(30, 25, 22, 0.62);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .craft-badge {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .craft-todo {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink-secondary);
+    }
+
+    .craft-doing {
+      background: rgba(253, 242, 224, 0.94);
+      color: var(--amber);
+    }
+
+    .craft-done {
+      background: rgba(229, 242, 237, 0.94);
+      color: var(--green);
+    }
+
+    .card-body {
+      padding: 10px 11px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .card-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 1px 7px;
+      border-radius: 6px;
+      max-width: 72%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .price-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .mini-tag {
+      font-size: 10px;
+      color: var(--ink-secondary);
+      background: var(--bg-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .card-note {
+      margin: 0;
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Upcoming Drop Alert Banner */
+    .upcoming-banner {
+      background: linear-gradient(135deg, #FFF7EB 0%, #FCECE6 100%);
+      border: 1px solid #F3D5B5;
+      border-radius: var(--radius-lg);
+      padding: 12px 13px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .upcoming-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .upcoming-header h3 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #B65D28;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .upcoming-list {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .upcoming-list::-webkit-scrollbar { display: none; }
+
+    .upcoming-item {
+      min-width: 195px;
+      max-width: 220px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 12px;
+      padding: 8px 10px;
+      border: 1px solid rgba(217, 138, 43, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .upcoming-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .upcoming-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .upcoming-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .upcoming-countdown {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--red);
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    .upcoming-countdown.soon {
+      color: var(--amber);
+    }
+
+    .upcoming-name {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .upcoming-brand {
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    /* Timeline Layout */
+    .timeline-quick-add {
+      background: var(--bg-elevated);
+      border: 1px dashed var(--primary);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .timeline-quick-add-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .timeline-quick-add-left span.icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .timeline-day-group {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 18px;
+    }
+
+    .timeline-day-group::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 18px;
+      bottom: -14px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-day-group:last-child::before {
+      bottom: 8px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2.5px solid var(--bg);
+      box-shadow: 0 0 0 1.5px var(--primary);
+    }
+
+    .timeline-day-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .timeline-date-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .timeline-day-sum {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .wishlist-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wish-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 11px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .wish-card-main {
+      display: flex;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .wish-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .wish-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wish-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .release-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    .release-pill.hot {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .release-pill.upcoming {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .release-pill.normal {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .wish-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 8px;
+    }
+
+    .wish-added-hint {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .btn-convert {
+      border: none;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 650;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-convert:active {
+      opacity: 0.8;
+    }
+
+    /* Stats & Backup Tab */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card.wide {
+      grid-column: span 2;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .stat-value.accent { color: var(--primary); }
+    .stat-value.green { color: var(--green); }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      margin: 9px 0 6px;
+      display: flex;
+    }
+
+    .progress-seg-done { background: var(--green); height: 100%; }
+    .progress-seg-doing { background: var(--amber); height: 100%; }
+
+    .section-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-box h3 {
+      margin: 0 0 11px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .brand-bar-row {
+      margin-bottom: 9px;
+    }
+
+    .brand-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .brand-bar-bg {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .brand-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #E88A70, #DF7356);
+    }
+
+    .backup-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .action-row-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .action-row-btn.primary-outline {
+      background: var(--primary-soft);
+      border-color: rgba(223, 115, 86, 0.35);
+      color: var(--primary-dark);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--ink-muted);
+    }
+
+    .empty-state .empty-icon {
+      font-size: 44px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      font-size: 12px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 12px calc(8px + var(--safe-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .nav-item {
+      flex: 1;
+      border: none;
+      background: none;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-fab-wrap {
+      position: relative;
+      top: -14px;
+      padding: 0 8px;
+    }
+
+    .nav-fab {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #EA856A, #D86243);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(216, 98, 67, 0.38);
+      cursor: pointer;
+    }
+
+    .nav-fab:active {
+      transform: scale(0.94);
+    }
+
+    /* Modals & Bottom Sheets */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(28, 23, 20, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      background: var(--bg);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.22s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-header {
+      padding: 14px 16px 11px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sheet-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-soft);
+      color: var(--ink-secondary);
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sheet-body {
+      padding: 14px 16px calc(22px + var(--safe-bottom));
+      overflow-y: auto;
+    }
+
+    /* Form Controls */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: none;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--primary);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .photo-upload-row {
+      display: flex;
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+
+    .upload-trigger {
+      flex: 1;
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 650;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .upload-trigger.secondary {
+      border-color: var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+    }
+
+    .photo-preview-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .preview-item {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-del {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.62);
+      color: #fff;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .preview-cover-tag {
+      position: absolute;
+      left: 3px;
+      bottom: 3px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .quick-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .quick-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      padding: 13px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, #EA856A, #D86243);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(216, 98, 67, 0.3);
+      margin-top: 6px;
+    }
+
+    .btn-primary-full:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Douyin Batch Import Candidate List */
+    .import-status-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      border: 3px solid var(--primary-soft);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin-bottom: 6px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .candidate-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .candidate-card.unchecked {
+      opacity: 0.52;
+    }
+
+    .candidate-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 24px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .candidate-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .candidate-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .candidate-fields {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .candidate-inline-input {
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .candidate-row-split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 6px;
+    }
+
+    .dup-warn {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* Detail View */
+    .detail-gallery {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--bg-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #211D1A;
+      cursor: zoom-in;
+    }
+
+    .detail-thumbs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+
+    .detail-thumbs img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .detail-thumbs img.active {
+      border-color: var(--primary);
+    }
+
+    .detail-actions-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid #F5CACA;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(12, 10, 9, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 82vh;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: calc(var(--safe-top) + 16px);
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(96px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(40, 34, 30, 0.92);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-title">
+        <div class="brand-logo">🏡</div>
+        <div class="brand-text">
+          <h1>贴纸小窝</h1>
+          <p>造景贴纸收纳 · 种草时间线</p>
+        </div>
+      </div>
+      <div class="header-pills">
+        <span class="mini-stat-pill online" id="netStatusPill" onclick="openAiSettingsModal()">🌐 联网识图</span>
+        <span class="mini-stat-pill" id="headerOwnedPill">收纳 0</span>
+        <span class="mini-stat-pill alert" id="headerDropPill" style="display:none;" onclick="switchTab('wishlist')">🔥 上新</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- TAB 1: 我的收纳柜 -->
+    <section class="tab-pane active" id="tab-owned">
+      <!-- Douyin Order Screenshot AI One-Click Import Banner -->
+      <div class="douyin-import-bar" onclick="openOrderImportModal('owned')">
+        <div class="douyin-left">
+          <div class="douyin-icon">🛍️</div>
+          <div style="min-width:0;">
+            <div class="douyin-title">
+              <span>抖音商城订单截图导入</span>
+              <span class="douyin-tag">AI 联网识图</span>
+            </div>
+            <div class="douyin-sub">传订单截图/长截屏 · 自动抠商品图+识别品牌品名价格</div>
+          </div>
+        </div>
+        <span class="douyin-cta">一键导入</span>
+      </div>
+
+      <div class="search-bar-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="text" id="ownedSearchInput" placeholder="搜收纳：品名 / 品牌 / 标签 / 备注..." oninput="onOwnedSearch(this.value)" />
+          <button class="search-clear" id="ownedSearchClear" onclick="clearOwnedSearch()">✕</button>
+        </div>
+        <button class="icon-btn" id="gridToggleBtn" title="切换双列/大图" onclick="toggleGridCol()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
+      </div>
+
+      <!-- Craft Status Filter -->
+      <div class="chip-scroll" id="ownedStatusChips">
+        <button class="filter-chip active" data-status="all" onclick="setOwnedCraftFilter('all')">全部收纳</button>
+        <button class="filter-chip" data-status="todo" onclick="setOwnedCraftFilter('todo')">📦 囤货待拼</button>
+        <button class="filter-chip" data-status="doing" onclick="setOwnedCraftFilter('doing')">✂️ 拼贴中</button>
+        <button class="filter-chip" data-status="done" onclick="setOwnedCraftFilter('done')">✨ 已拼完</button>
+      </div>
+
+      <!-- Dynamic Brand & Tag Filter -->
+      <div class="chip-scroll" id="ownedDynamicChips"></div>
+
+      <!-- Sticker Grid -->
+      <div id="ownedListContainer"></div>
+    </section>
+
+    <!-- TAB 2: 想买时间线 -->
+    <section class="tab-pane" id="tab-wishlist">
+      <!-- Upcoming Drops Alert -->
+      <div id="upcomingBannerWrap"></div>
+
+      <!-- Quick Today Add Bar -->
+      <div class="timeline-quick-add" onclick="openEditor('wishlist')">
+        <div class="timeline-quick-add-left">
+          <span class="icon">🌱</span>
+          <div>
+            <div style="font-weight:650;font-size:13px;">记录今天想买的造景贴纸</div>
+            <div style="font-size:11px;color:var(--ink-muted);" id="todayDateHint">自动归入今日种草时间线 · 支持设上新提醒</div>
+          </div>
+        </div>
+        <span style="color:var(--primary);font-weight:700;font-size:13px;">+ 记一笔</span>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <button type="button" class="action-row-btn" style="padding:8px 12px;font-size:12px;background:var(--bg-elevated);" onclick="openOrderImportModal('wishlist')">
+          <span>🛒 上传抖音购物车/种草截图批量导入想买清单</span>
+          <span style="color:var(--primary);">AI 导入 →</span>
+        </button>
+      </div>
+
+      <div class="search-bar-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="text" id="wishSearchInput" placeholder="搜想买：品名 / 品牌 / 上新日 / 备注..." oninput="onWishSearch(this.value)" />
+          <button class="search-clear" id="wishSearchClear" onclick="clearWishSearch()">✕</button>
+        </div>
+      </div>
+
+      <div class="chip-scroll" id="wishSortChips">
+        <button class="filter-chip active" data-sort="timeline" onclick="setWishSort('timeline')">📅 每日种草时间线</button>
+        <button class="filter-chip" data-sort="release" onclick="setWishSort('release')">🔥 按上新开售日</button>
+      </div>
+
+      <div class="chip-scroll" id="wishDynamicChips"></div>
+
+      <div id="wishlistContainer"></div>
+    </section>
+
+    <!-- TAB 3: 账本与备份 -->
+    <section class="tab-pane" id="tab-stats">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">📦 已剁手收纳总额</div>
+          <div class="stat-value accent" id="statOwnedSpend">¥0.00</div>
+          <div class="stat-sub" id="statOwnedCountSub">共 0 款造景贴纸</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">🌱 心愿单预估预算</div>
+          <div class="stat-value green" id="statWishBudget">¥0.00</div>
+          <div class="stat-sub" id="statWishCountSub">共 0 款待拔草</div>
+        </div>
+        <div class="stat-card wide">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="stat-label" style="margin:0;">✨ 收纳拼贴完成度</span>
+            <span style="font-size:12px;font-weight:700;color:var(--green);" id="statCraftRate">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-seg-done" id="progDone" style="width:0%"></div>
+            <div class="progress-seg-doing" id="progDoing" style="width:0%"></div>
+          </div>
+          <div class="stat-sub" id="statCraftDetail">已拼完 0 · 拼贴中 0 · 囤货待拼 0</div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>🌐 联网 AI 订单识图设置</h3>
+        <p style="margin:0 0 10px;font-size:12px;color:var(--ink-muted);" id="aiConfigStatusDesc">
+          配置国内直连视觉大模型后，即可上传抖音商城订单截图一键批量导入之前买过的所有贴纸。
+        </p>
+        <div class="backup-btns">
+          <button class="action-row-btn primary-outline" onclick="openAiSettingsModal()">
+            <span>⚙️ 配置联网 AI 识图接口（支持国内免费直连模型）</span>
+            <span>→</span>
+          </button>
+          <button class="action-row-btn" onclick="openOrderImportModal('owned')">
+            <span>🛍️ 上传抖音商城订单截图批量导入</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>🏷️ 我的品牌剁手榜</h3>
+        <div id="brandRankList"></div>
+      </div>
+
+      <div class="section-box">
+        <h3>🎨 偏爱造景题材标签</h3>
+        <div class="quick-pills" id="tagStatsList"></div>
+      </div>
+
+      <div class="section-box">
+        <h3>🛡️ 数据备份与恢复</h3>
+        <div class="backup-btns">
+          <button class="action-row-btn" onclick="exportBackupJson()">
+            <span>📤 导出完整备份包（含全部照片）</span>
+            <span>→</span>
+          </button>
+          <button class="action-row-btn" onclick="document.getElementById('importFileInput').click()">
+            <span>📥 从备份文件恢复数据</span>
+            <span>→</span>
+          </button>
+          <input type="file" id="importFileInput" accept="application/json,.json" style="display:none" onchange="importBackupJson(event)" />
+          <button class="action-row-btn" onclick="loadDemoData()">
+            <span>🎁 填入造景贴纸示例（含 12.26 上新演示）</span>
+            <span>+</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="owned" onclick="switchTab('owned')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 7l1.5 12.5A2 2 0 007.48 21h9.04a2 2 0 001.98-1.5L20 7M4 7l2-4h12l2 4"/><path d="M9 12h6"/></svg>
+      <span>收纳柜</span>
+    </button>
+
+    <div class="nav-fab-wrap">
+      <button class="nav-fab" onclick="openEditor()" aria-label="新增贴纸">＋</button>
+    </div>
+
+    <button class="nav-item" data-tab="wishlist" onclick="switchTab('wishlist')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h3M8 17h6"/></svg>
+      <span>想买时间线</span>
+    </button>
+
+    <button class="nav-item" data-tab="stats" onclick="switchTab('stats')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span>账本设置</span>
+    </button>
+  </nav>
+
+  <!-- ======================================================= -->
+  <!-- MODAL 1: Douyin Mall Order Screenshot AI Batch Import   -->
+  <!-- ======================================================= -->
+  <div class="modal-backdrop" id="orderImportModal" onclick="onBackdropClick(event, 'orderImportModal')">
+    <div class="sheet">
+      <div class="sheet-header">
+        <h2>🛍️ 抖音商城订单截图 · 一键导入</h2>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="quick-pill" onclick="openAiSettingsModal()">⚙️ 接口设置</button>
+          <button class="close-btn" onclick="closeModal('orderImportModal')">✕</button>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" id="importTargetOwned" onclick="setImportTarget('owned')">📦 导入到收纳柜 (以前买的)</button>
+          <button type="button" class="mode-btn" id="importTargetWish" onclick="setImportTarget('wishlist')">🌱 导入到想买清单 (购物车)</button>
+        </div>
+
+        <div id="importApiKeyNotice" style="display:none;background:var(--amber-soft);border:1px solid #F0D2A8;padding:10px 12px;border-radius:12px;margin-bottom:12px;font-size:12px;color:#9B5816;">
+          ⚠️ 还没有填写联网 AI 识图 Key。国内手机推荐使用免费直连的 <b>智谱 GLM-4V-Flash</b> 或 <b>豆包/千问视觉</b>。
+          <button type="button" class="quick-pill selected" style="margin-left:6px;" onclick="openAiSettingsModal()">去配置（1分钟搞定）</button>
+        </div>
+
+        <div class="photo-upload-row">
+          <button type="button" class="upload-trigger" style="border-color:#25212E;background:#F4F1F8;color:#25212E;" onclick="triggerOrderScreenshotPick()">
+            📱 选择抖音商城订单截图（支持多张 / OPPO长截屏）
+          </button>
+        </div>
+        <input type="file" id="orderScreenshotInput" accept="image/*" multiple style="display:none" onchange="handleOrderScreenshots(event)" />
+
+        <p style="margin:0 0 12px;font-size:11px;color:var(--ink-muted);">
+          💡 小贴士：打开抖音 → 商城 → 我的订单，截屏（或用 OPPO 三指长截屏）后上传。AI 会联网自动提取每笔贴纸订单的<b>品牌店铺、品名、实付价、规格标签</b>，并<b>自动从截图里抠出商品缩略图</b>！淘宝/拼多多截图也通用。
+        </p>
+
+        <!-- Progress area -->
+        <div id="importProgressBox" class="import-status-box" style="display:none;">
+          <div class="spinner"></div>
+          <div style="font-weight:650;font-size:13px;" id="importProgressTitle">正在联网 AI 识别订单截图...</div>
+          <div style="font-size:11px;color:var(--ink-muted);margin-top:3px;" id="importProgressSub">请保持手机网络连接畅通</div>
+        </div>
+
+        <!-- Recognized Candidates Preview List -->
+        <div id="importCandidatesWrap" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:13px;font-weight:700;" id="importSummaryText">识别到 0 款商品</span>
+            <button type="button" class="quick-pill" onclick="toggleSelectAllCandidates()">全选 / 反选</button>
+          </div>
+          <div id="importCandidatesList"></div>
+          <button type="button" class="btn-primary-full" id="confirmBatchImportBtn" onclick="confirmBatchOrderImport()">
+            ✨ 一键导入选中的贴纸
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- MODAL 2: Online Vision AI Settings                      -->
+  <!-- ======================================================= -->
+  <div class="modal-backdrop" id="aiSettingsModal" onclick="onBackdropClick(event, 'aiSettingsModal')">
+    <div class="sheet">
+      <div class="sheet-header">
+        <h2>🌐 联网 AI 识图引擎配置</h2>
+        <button class="close-btn" onclick="closeModal('aiSettingsModal')">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="form-group">
+          <label class="form-label">选择视觉大模型服务商（点选自动填好接口地址）</label>
+          <div class="quick-pills" id="aiPresetPills">
+            <button type="button" class="quick-pill" data-preset="zhipu" onclick="applyAiPreset('zhipu')">🌟 智谱 GLM-4V-Flash (国内直连·免费)</button>
+            <button type="button" class="quick-pill" data-preset="doubao" onclick="applyAiPreset('doubao')">🔥 字节豆包视觉 (抖音同厂·国内直连)</button>
+            <button type="button" class="quick-pill" data-preset="qwen" onclick="applyAiPreset('qwen')">☁️ 阿里通义千问 VL (国内直连)</button>
+            <button type="button" class="quick-pill" data-preset="siliconflow" onclick="applyAiPreset('siliconflow')">⚡ 硅基流动 Qwen2.5-VL (国内直连)</button>
+            <button type="button" class="quick-pill" data-preset="gemini" onclick="applyAiPreset('gemini')">✨ Google Gemini Helium</button>
+          </div>
+        </div>
+
+        <div id="aiProviderGuide" style="background:var(--bg-soft);padding:10px 12px;border-radius:10px;font-size:12px;color:var(--ink-secondary);margin-bottom:12px;"></div>
+
+        <div class="form-group">
+          <label class="form-label">API Key（仅加密保存在你的 OPPO 手机本地）</label>
+          <input type="password" class="form-input" id="aiApiKeyInput" placeholder="粘贴你的 API Key" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">模型名称 (Model ID)</label>
+          <input type="text" class="form-input" id="aiModelInput" placeholder="如 glm-4v-flash / qwen-vl-plus / gemini-helium" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">接口地址 (Endpoint URL)</label>
+          <input type="text" class="form-input" id="aiEndpointInput" placeholder="https://..." />
+        </div>
+
+        <div style="display:flex;gap:9px;margin-top:8px;">
+          <button type="button" class="btn-secondary" id="testAiConnBtn" onclick="testAiConnection()">⚡ 测试联网</button>
+          <button type="button" class="btn-primary-full" style="margin-top:0;flex:2;" onclick="saveAiSettings()">保存联网配置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================= -->
+  <!-- MODAL 3: Manual Add / Edit Sticker                      -->
+  <!-- ======================================================= -->
+  <div class="modal-backdrop" id="editorModal" onclick="onBackdropClick(event, 'editorModal')">
+    <div class="sheet">
+      <div class="sheet-header">
+        <h2 id="editorTitle">记录造景贴纸</h2>
+        <button class="close-btn" onclick="closeModal('editorModal')">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" id="modeBtnOwned" onclick="setEditorMode('owned')">📦 我的收纳 (已拥有)</button>
+          <button type="button" class="mode-btn" id="modeBtnWishlist" onclick="setEditorMode('wishlist')">🌱 想买清单 (种草)</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">贴纸照片（支持直接拍照或多选相册图）</label>
+          <div class="photo-upload-row">
+            <button type="button" class="upload-trigger" onclick="document.getElementById('cameraInput').click()">
+              📷 直接拍照
+            </button>
+            <button type="button" class="upload-trigger secondary" onclick="document.getElementById('galleryInput').click()">
+              🖼️ 相册选图
+            </button>
+          </div>
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoFiles(event)" />
+          <input type="file" id="galleryInput" accept="image/*" multiple style="display:none" onchange="handlePhotoFiles(event)" />
+          <div class="photo-preview-strip" id="editorPhotoStrip"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">品名 *</label>
+          <input type="text" class="form-input" id="fieldName" placeholder="例如：冬日暖阳面包房 / 长安夜市格子间" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">品牌 / 店铺</label>
+          <input type="text" class="form-input" id="fieldBrand" placeholder="输入或点选下方常买品牌" />
+          <div class="quick-pills" id="brandQuickPills"></div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" id="priceLabel">入手价格 (¥)</label>
+            <input type="number" step="0.01" min="0" class="form-input" id="fieldPrice" placeholder="如 18.8" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="recordDateLabel">收纳日期</label>
+            <input type="date" class="form-input" id="fieldRecordDate" />
+          </div>
+        </div>
+
+        <div class="form-group" id="ownedCraftGroup">
+          <label class="form-label">拼贴进度</label>
+          <div class="quick-pills" id="craftSelectPills">
+            <button type="button" class="quick-pill selected" data-craft="todo" onclick="selectEditorCraft('todo')">📦 囤货待拼</button>
+            <button type="button" class="quick-pill" data-craft="doing" onclick="selectEditorCraft('doing')">✂️ 拼贴中</button>
+            <button type="button" class="quick-pill" data-craft="done" onclick="selectEditorCraft('done')">✨ 已拼完</button>
+          </div>
+        </div>
+
+        <div class="form-group" id="wishReleaseGroup" style="display:none;">
+          <label class="form-label">🔥 上新 / 开售提醒日期（选填，时间线自动高亮）</label>
+          <input type="date" class="form-input" id="fieldReleaseDate" />
+          <div class="quick-pills">
+            <button type="button" class="quick-pill" onclick="setQuickReleaseDate(1)">明天上新</button>
+            <button type="button" class="quick-pill" onclick="setQuickReleaseDate(0)">今天开售</button>
+            <button type="button" class="quick-pill" onclick="setFixedReleaseDate('2026-12-26')">12.26 上新</button>
+            <button type="button" class="quick-pill" onclick="setFixedReleaseDate('2027-01-01')">元旦 01.01</button>
+            <button type="button" class="quick-pill" onclick="setFixedReleaseDate('')">清除日期</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">分类标签（可多选，也可自定义添加）</label>
+          <div class="quick-pills" id="editorTagPills"></div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <input type="text" class="form-input" id="customTagInput" placeholder="输入自定义标签，如：双层立体" style="padding:7px 10px;font-size:12px;" />
+            <button type="button" class="btn-secondary" style="flex:0 0 auto;padding:7px 12px;font-size:12px;" onclick="addCustomTag()">+ 添加</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">我的备注</label>
+          <textarea class="form-textarea" id="fieldNotes" rows="3" placeholder="例如：特油亮膜带定位线、明晚20:00抢前100送镊子、拼贴手感记录..."></textarea>
+        </div>
+
+        <button type="button" class="btn-primary-full" onclick="saveStickerRecord()">保存记录</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Detail Sheet -->
+  <div class="modal-backdrop" id="detailModal" onclick="onBackdropClick(event, 'detailModal')">
+    <div class="sheet">
+      <div class="sheet-header">
+        <h2 id="detailSheetTitle">贴纸详情</h2>
+        <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div class="sheet-body" id="detailSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Convert Wishlist -> Owned -->
+  <div class="modal-backdrop" id="convertModal" onclick="onBackdropClick(event, 'convertModal')">
+    <div class="sheet">
+      <div class="sheet-header">
+        <h2>🎉 拔草成功 · 转入我的收纳柜</h2>
+        <button class="close-btn" onclick="closeModal('convertModal')">✕</button>
+      </div>
+      <div class="sheet-body">
+        <p style="margin:0 0 12px;font-size:13px;color:var(--ink-secondary);" id="convertItemSummary"></p>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">实际入手价 (¥)</label>
+            <input type="number" step="0.01" min="0" class="form-input" id="convertPrice" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">拔草/到货日期</label>
+            <input type="date" class="form-input" id="convertDate" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">当前拼贴状态</label>
+          <div class="quick-pills" id="convertCraftPills">
+            <button type="button" class="quick-pill selected" data-craft="todo" onclick="selectConvertCraft('todo')">📦 囤货待拼</button>
+            <button type="button" class="quick-pill" data-craft="doing" onclick="selectConvertCraft('doing')">✂️ 拼贴中</button>
+            <button type="button" class="quick-pill" data-craft="done" onclick="selectConvertCraft('done')">✨ 已拼完</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">补拍到货 / 成品实拍图（可选，也可之后再补）</label>
+          <div class="photo-upload-row">
+            <button type="button" class="upload-trigger" onclick="document.getElementById('convertCameraInput').click()">📷 拍实拍图</button>
+            <button type="button" class="upload-trigger secondary" onclick="document.getElementById('convertGalleryInput').click()">🖼️ 从相册加图</button>
+          </div>
+          <input type="file" id="convertCameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleConvertPhotos(event)" />
+          <input type="file" id="convertGalleryInput" accept="image/*" multiple style="display:none" onchange="handleConvertPhotos(event)" />
+          <div class="photo-preview-strip" id="convertPhotoStrip"></div>
+        </div>
+
+        <button type="button" class="btn-primary-full" style="background:linear-gradient(135deg,#5B9B84,#447D68);" onclick="confirmConvertWishlist()">✨ 确认收入收纳柜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="大图预览" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================
+    // Constants & Presets
+    // =========================================================
+    const DEFAULT_BRANDS = [
+      '纸次方', 'infeelme', '才芈文创', '提拉多', '天气晴',
+      '雀麦', '芯陌', '纸先生', '满庄', '星落之地'
+    ];
+
+    const DEFAULT_TAGS = [
+      '古风中式', '街景店铺', '温馨小屋', '格子间', '极繁码货',
+      '节日限定', '冬日雪景', '甜品美食', '特油亮膜', '免裁剪'
+    ];
+
+    const AI_PRESETS = {
+      zhipu: {
+        name: '智谱 GLM-4V-Flash',
+        protocol: 'openai',
+        endpoint: 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
+        model: 'glm-4v-flash',
+        guide: '🇨🇳 国内 5G/Wi-Fi 免代理直连！打开 open.bigmodel.cn（智谱开放平台）注册即可复制 API Key，glm-4v-flash 官方提供免费调用额度，识别中文抖音订单截图很准。'
+      },
+      doubao: {
+        name: '字节豆包视觉',
+        protocol: 'openai',
+        endpoint: 'https://ark.cn-beijing.volces.com/api/v3/chat/completions',
+        model: 'doubao-1-5-vision-pro-32k-250115',
+        guide: '🇨🇳 抖音同厂视觉模型，国内直连！在火山方舟 (console.volcengine.com/ark) 获取 API Key，Model 填开通的豆包视觉模型名称或推理接入点 ep-xxxx。'
+      },
+      qwen: {
+        name: '阿里通义千问 VL',
+        protocol: 'openai',
+        endpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+        model: 'qwen-vl-plus',
+        guide: '🇨🇳 阿里云百炼国内直连！在 bailian.console.aliyun.com 获取 API Key，支持长图与精准商品框坐标定位 (qwen-vl-plus / qwen2.5-vl-72b-instruct)。'
+      },
+      siliconflow: {
+        name: '硅基流动 Qwen2.5-VL',
+        protocol: 'openai',
+        endpoint: 'https://api.siliconflow.cn/v1/chat/completions',
+        model: 'Qwen/Qwen2.5-VL-72B-Instruct',
+        guide: '🇨🇳 硅基流动 (cloud.siliconflow.cn) 国内直连，新用户送额度，内置 Qwen2.5-VL 视觉识别能力极强。'
+      },
+      gemini: {
+        name: 'Google Gemini Helium',
+        protocol: 'gemini_interactions',
+        endpoint: 'https://generativelanguage.googleapis.com/v1/interactions',
+        model: 'gemini-helium',
+        guide: '✨ Google 官方最新 Gemini Interactions API (gemini-helium)，需手机具备可访问 Google 服务的网络环境（或将域名改为你的反代地址）。'
+      }
+    };
+
+    const DB_NAME = 'StickerPocketDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'stickers';
+    const LS_FALLBACK_KEY = 'sticker_pocket_records_v1';
+    const LS_AI_CONFIG_KEY = 'sticker_pocket_ai_cfg_v1';
+
+    let dbInstance = null;
+    let allRecords = [];
+    let activeTab = 'owned';
+
+    // Filters
+    let ownedSearchQuery = '';
+    let ownedCraftFilter = 'all';
+    let ownedBrandFilter = '';
+    let ownedTagFilter = '';
+    let singleColMode = false;
+
+    let wishSearchQuery = '';
+    let wishSortMode = 'timeline';
+    let wishBrandFilter = '';
+
+    // Editor state
+    let editingId = null;
+    let editorMode = 'owned';
+    let editorPhotos = [];
+    let editorCraft = 'todo';
+    let editorSelectedTags = new Set();
+
+    // Detail & Convert state
+    let currentDetailId = null;
+    let currentDetailPhotoIdx = 0;
+    let convertingId = null;
+    let convertPhotos = [];
+    let convertCraft = 'todo';
+
+    // Douyin Order Batch Import state
+    let importTargetMode = 'owned';
+    let importCandidates = [];
+    let currentAiPreset = 'zhipu';
+
+    // =========================================================
+    // Native Android CORS-Free HTTP Bridge + Browser Fetch Fallback
+    // =========================================================
+    const pendingNativeHttp = new Map();
+
+    window.__onNativeHttpResponse = function(reqId, status, body, err) {
+      const handler = pendingNativeHttp.get(reqId);
+      if (!handler) return;
+      pendingNativeHttp.delete(reqId);
+      if (err) {
+        handler.reject(new Error(err));
+      } else {
+        handler.resolve({ status: Number(status), text: body });
+      }
+    };
+
+    async function smartHttpPostJson(url, headersObj, payloadObj) {
+      if (!navigator.onLine) {
+        throw new Error('当前手机未联网，请开启 Wi-Fi 或移动数据后再试');
+      }
+      const bodyStr = JSON.stringify(payloadObj);
+
+      // Prefer Native Android Bridge inside APK (zero CORS restrictions, 60s timeout)
+      if (window.AndroidBridge && typeof window.AndroidBridge.postJsonAsync === 'function') {
+        const reqId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        const res = await new Promise((resolve, reject) => {
+          pendingNativeHttp.set(reqId, { resolve, reject });
+          try {
+            window.AndroidBridge.postJsonAsync(reqId, url, JSON.stringify(headersObj), bodyStr);
+          } catch (e) {
+            pendingNativeHttp.delete(reqId);
+            reject(e);
+          }
+        });
+        if (res.status < 200 || res.status >= 300) {
+          throw new Error(`接口返回错误 (${res.status}): ${(res.text || '').slice(0, 160)}`);
+        }
+        return JSON.parse(res.text);
+      }
+
+      // Standard fetch fallback
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...headersObj },
+        body: bodyStr
+      });
+      const txt = await resp.text();
+      if (!resp.ok) {
+        throw new Error(`接口返回错误 (${resp.status}): ${txt.slice(0, 160)}`);
+      }
+      return JSON.parse(txt);
+    }
+
+    // =========================================================
+    // AI Config Management
+    // =========================================================
+    function loadAiConfig() {
+      try {
+        const raw = localStorage.getItem(LS_AI_CONFIG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        preset: 'zhipu',
+        protocol: 'openai',
+        endpoint: AI_PRESETS.zhipu.endpoint,
+        model: AI_PRESETS.zhipu.model,
+        apiKey: ''
+      };
+    }
+
+    function updateOnlineBadge() {
+      const cfg = loadAiConfig();
+      const pill = document.getElementById('netStatusPill');
+      const online = navigator.onLine;
+      if (!online) {
+        pill.className = 'mini-stat-pill offline';
+        pill.textContent = '📴 未联网';
+      } else if (cfg.apiKey) {
+        pill.className = 'mini-stat-pill online';
+        pill.textContent = '🌐 识图就绪';
+      } else {
+        pill.className = 'mini-stat-pill alert';
+        pill.textContent = '⚙️ 配识图';
+      }
+
+      const desc = document.getElementById('aiConfigStatusDesc');
+      if (desc) {
+        desc.textContent = cfg.apiKey
+          ? `当前已连接：${cfg.model}（已配置 API Key，可直接上传抖音商城订单截图一键批量导入）`
+          : '尚未填写 API Key。点击下方按钮填入国内直连视觉模型 Key（如免费智谱 GLM-4V-Flash），即可一键识别抖音订单截图。';
+      }
+    }
+
+    window.addEventListener('online', updateOnlineBadge);
+    window.addEventListener('offline', updateOnlineBadge);
+
+    function openAiSettingsModal() {
+      const cfg = loadAiConfig();
+      currentAiPreset = cfg.preset || 'zhipu';
+      document.getElementById('aiApiKeyInput').value = cfg.apiKey || '';
+      document.getElementById('aiModelInput').value = cfg.model || AI_PRESETS.zhipu.model;
+      document.getElementById('aiEndpointInput').value = cfg.endpoint || AI_PRESETS.zhipu.endpoint;
+      highlightAiPresetPill(currentAiPreset);
+      document.getElementById('aiProviderGuide').textContent =
+        (AI_PRESETS[currentAiPreset] && AI_PRESETS[currentAiPreset].guide) || '支持任意兼容接口';
+      document.getElementById('aiSettingsModal').classList.add('open');
+    }
+
+    function applyAiPreset(presetKey) {
+      const p = AI_PRESETS[presetKey];
+      if (!p) return;
+      currentAiPreset = presetKey;
+      document.getElementById('aiModelInput').value = p.model;
+      document.getElementById('aiEndpointInput').value = p.endpoint;
+      document.getElementById('aiProviderGuide').textContent = p.guide;
+      highlightAiPresetPill(presetKey);
+    }
+
+    function highlightAiPresetPill(presetKey) {
+      document.querySelectorAll('#aiPresetPills .quick-pill').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.preset === presetKey);
+      });
+    }
+
+    function detectProtocolFromEndpoint(endpoint) {
+      if (endpoint.includes('/interactions')) return 'gemini_interactions';
+      return 'openai';
+    }
+
+    function saveAiSettings() {
+      const apiKey = document.getElementById('aiApiKeyInput').value.trim();
+      const model = document.getElementById('aiModelInput').value.trim();
+      const endpoint = document.getElementById('aiEndpointInput').value.trim();
+      if (!model || !endpoint) {
+        showToast('请填写模型名称和接口地址');
+        return;
+      }
+      const cfg = {
+        preset: currentAiPreset,
+        protocol: detectProtocolFromEndpoint(endpoint),
+        endpoint,
+        model,
+        apiKey
+      };
+      localStorage.setItem(LS_AI_CONFIG_KEY, JSON.stringify(cfg));
+      updateOnlineBadge();
+      const notice = document.getElementById('importApiKeyNotice');
+      if (notice) notice.style.display = apiKey ? 'none' : 'block';
+      closeModal('aiSettingsModal');
+      showToast('🌐 联网 AI 识图配置已保存');
+    }
+
+    async function testAiConnection() {
+      const apiKey = document.getElementById('aiApiKeyInput').value.trim();
+      const model = document.getElementById('aiModelInput').value.trim();
+      const endpoint = document.getElementById('aiEndpointInput').value.trim();
+      if (!apiKey) {
+        showToast('请先粘贴 API Key 再测试');
+        return;
+      }
+      const btn = document.getElementById('testAiConnBtn');
+      btn.disabled = true;
+      btn.textContent = '测试中...';
+      try {
+        const protocol = detectProtocolFromEndpoint(endpoint);
+        if (protocol === 'gemini_interactions') {
+          await smartHttpPostJson(
+            endpoint,
+            { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
+            { model, input: '请回复OK两个字母', store: false }
+          );
+        } else {
+          await smartHttpPostJson(
+            endpoint,
+            { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+            { model, messages: [{ role: 'user', content: '请回复OK两个字母' }], max_tokens: 16 }
+          );
+        }
+        showToast('✅ 联网连接成功！可以上传订单截图啦');
+      } catch (err) {
+        showToast('❌ 连接失败：' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ 测试联网';
+      }
+    }
+
+    // =========================================================
+    // Douyin Mall Order Screenshot Slicing, Vision Parsing & Thumbnail Auto-Crop
+    // =========================================================
+    function openOrderImportModal(targetMode) {
+      setImportTarget(targetMode || 'owned');
+      const cfg = loadAiConfig();
+      document.getElementById('importApiKeyNotice').style.display = cfg.apiKey ? 'none' : 'block';
+      document.getElementById('orderImportModal').classList.add('open');
+    }
+
+    function setImportTarget(mode) {
+      importTargetMode = mode;
+      document.getElementById('importTargetOwned').classList.toggle('active', mode === 'owned');
+      document.getElementById('importTargetWish').classList.toggle('active', mode === 'wishlist');
+    }
+
+    function triggerOrderScreenshotPick() {
+      const cfg = loadAiConfig();
+      if (!cfg.apiKey) {
+        showToast('请先点右上角「接口设置」填入联网 AI Key 哟');
+        openAiSettingsModal();
+        return;
+      }
+      if (!navigator.onLine) {
+        showToast('当前手机未连接网络，请先开启 Wi-Fi 或移动网络');
+        return;
+      }
+      document.getElementById('orderScreenshotInput').click();
+    }
+
+    // Slice OPPO long scrolling screenshots into crisp 1080px-wide chunks so text & product thumbnails stay sharp!
+    function loadImageSlicesForOcr(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const targetW = Math.min(1080, img.width);
+            const scale = targetW / img.width;
+            const totalH = Math.round(img.height * scale);
+
+            const maxSliceH = 2200;
+            const overlapH = 220;
+            const slices = [];
+
+            if (totalH <= maxSliceH + 200) {
+              const canvas = document.createElement('canvas');
+              canvas.width = targetW;
+              canvas.height = totalH;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, targetW, totalH);
+              ctx.drawImage(img, 0, 0, targetW, totalH);
+              slices.push({ canvas, dataUrl: canvas.toDataURL('image/jpeg', 0.84) });
+            } else {
+              let y = 0;
+              while (y < totalH) {
+                const h = Math.min(maxSliceH, totalH - y);
+                const srcY = Math.round(y / scale);
+                const srcH = Math.round(h / scale);
+                const canvas = document.createElement('canvas');
+                canvas.width = targetW;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, targetW, h);
+                ctx.drawImage(img, 0, srcY, img.width, srcH, 0, 0, targetW, h);
+                slices.push({ canvas, dataUrl: canvas.toDataURL('image/jpeg', 0.84) });
+                if (y + h >= totalH) break;
+                y += (maxSliceH - overlapH);
+              }
+            }
+            resolve(slices);
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function cropThumbnailFromCanvas(sourceCanvas, box) {
+      if (!Array.isArray(box) || box.length !== 4) return null;
+      let [ymin, xmin, ymax, xmax] = box.map(Number);
+      if ([ymin, xmin, ymax, xmax].some(v => isNaN(v))) return null;
+
+      // Handle 0..1 floats if a model returned normalized 0..1 instead of 0..1000
+      if (ymax <= 1.05 && xmax <= 1.05 && ymax > 0 && xmax > 0) {
+        ymin *= 1000; xmin *= 1000; ymax *= 1000; xmax *= 1000;
+      }
+
+      ymin = Math.max(0, Math.min(1000, ymin));
+      xmin = Math.max(0, Math.min(1000, xmin));
+      ymax = Math.max(0, Math.min(1000, ymax));
+      xmax = Math.max(0, Math.min(1000, xmax));
+
+      if (ymax - ymin < 25 || xmax - xmin < 25) return null;
+
+      const px = Math.round((xmin / 1000) * sourceCanvas.width);
+      const py = Math.round((ymin / 1000) * sourceCanvas.height);
+      const pw = Math.round(((xmax - xmin) / 1000) * sourceCanvas.width);
+      const ph = Math.round(((ymax - ymin) / 1000) * sourceCanvas.height);
+
+      if (pw < 24 || ph < 24) return null;
+
+      const out = document.createElement('canvas');
+      out.width = Math.min(480, pw);
+      out.height = Math.min(480, ph);
+      const ctx = out.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(sourceCanvas, px, py, pw, ph, 0, 0, out.width, out.height);
+      return out.toDataURL('image/jpeg', 0.86);
+    }
+
+    function buildDouyinOrderVisionPrompt() {
+      return `你是一个专业的电商订单截图解析助手。用户上传了一张抖音商城（或淘宝/拼多多/小红书）的订单列表、订单详情或购物车截图。
+请识别截图中出现的所有商品条目（重点是造景贴纸、手账贴纸、微缩场景文创周边；如果有其他商品也请列出但把 is_sticker 设为 false）。
+
+请严格只输出一个 JSON 对象（不要输出 markdown 代码块标记，不要多余解释），格式如下：
+{
+  "items": [
+    {
+      "is_sticker": true,
+      "brand": "提炼干净的品牌或店铺名（去掉'官方旗舰店'、'专营店'、'文创店'等后缀，例如'纸次方旗舰店'提炼为'纸次方'；看不出店铺则填空字符串）",
+      "name": "精简后的核心商品品名（去掉'抖音爆款'、'包邮'等营销词，保留具体系列与款式名，例如'江南烟雨古风客栈造景贴纸'）",
+      "price": 19.8,
+      "order_date": "如果截图中有下单时间则转为 YYYY-MM-DD，没有则填空字符串",
+      "spec_notes": "提取规格/款式/张数/赠品信息，例如'大号全套4张+送弯头镊子'",
+      "tags": ["从以下标签中挑选1到3个匹配的：古风中式、街景店铺、温馨小屋、格子间、极繁码货、节日限定、冬日雪景、甜品美食、特油亮膜、免裁剪"],
+      "thumb_box": [ymin, xmin, ymax, xmax]
+    }
+  ]
+}
+注意：
+1. price 请提取该商品的实付金额或单价数字（纯数字，不带¥符号）。
+2. thumb_box 是该商品行左侧【方形商品缩略图】在整张输入图片中的归一化边界框坐标 [ymin, xmin, ymax, xmax]，取值范围均为 0 到 1000 的整数。如果找不到缩略图可填 []。`;
+    }
+
+    function extractJsonFromModelText(rawText) {
+      if (!rawText) return { items: [] };
+      let cleaned = String(rawText).trim();
+      cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace >= 0 && lastBrace > firstBrace) {
+        cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+      }
+      return JSON.parse(cleaned);
+    }
+
+    async function callVisionAiForSlice(cfg, sliceDataUrl) {
+      const prompt = buildDouyinOrderVisionPrompt();
+      const base64Raw = sliceDataUrl.split(',')[1];
+
+      if (cfg.protocol === 'gemini_interactions') {
+        const orderSchema = {
+          type: 'object',
+          properties: {
+            items: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  is_sticker: { type: 'boolean' },
+                  brand: { type: 'string' },
+                  name: { type: 'string' },
+                  price: { type: 'number' },
+                  order_date: { type: 'string' },
+                  spec_notes: { type: 'string' },
+                  tags: { type: 'array', items: { type: 'string' } },
+                  thumb_box: { type: 'array', items: { type: 'integer' } }
+                },
+                required: ['name']
+              }
+            }
+          },
+          required: ['items']
+        };
+
+        const data = await smartHttpPostJson(
+          cfg.endpoint,
+          { 'x-goog-api-key': cfg.apiKey, 'Content-Type': 'application/json' },
+          {
+            model: cfg.model,
+            store: false,
+            input: [
+              { type: 'image', mime_type: 'image/jpeg', data: base64Raw },
+              { type: 'text', text: prompt }
+            ],
+            response_format: {
+              type: 'text',
+              mime_type: 'application/json',
+              schema: orderSchema
+            }
+          }
+        );
+
+        let outText = data.output_text || '';
+        if (!outText && Array.isArray(data.steps)) {
+          for (const step of data.steps) {
+            if (step.type === 'model_output' && Array.isArray(step.content)) {
+              for (const part of step.content) {
+                if (part.type === 'text' && part.text) outText += part.text;
+              }
+            }
+          }
+        }
+        return extractJsonFromModelText(outText);
+      }
+
+      // OpenAI-compatible Vision API (智谱 GLM-4V / 豆包视觉 / 通义千问 VL / 硅基流动)
+      const data = await smartHttpPostJson(
+        cfg.endpoint,
+        { 'Authorization': `Bearer ${cfg.apiKey}`, 'Content-Type': 'application/json' },
+        {
+          model: cfg.model,
+          temperature: 0.1,
+          messages: [
+            {
+              role: 'user',
+              content: [
+                { type: 'image_url', image_url: { url: sliceDataUrl } },
+                { type: 'text', text: prompt }
+              ]
+            }
+          ]
+        }
+      );
+
+      const content = data.choices && data.choices[0] && data.choices[0].message
+        ? data.choices[0].message.content
+        : '';
+      return extractJsonFromModelText(content);
+    }
+
+    function isLikelyDuplicateRecord(brand, name) {
+      const normName = (name || '').replace(/\s+/g, '').toLowerCase();
+      if (!normName) return false;
+      return allRecords.some(r => {
+        const rn = (r.name || '').replace(/\s+/g, '').toLowerCase();
+        if (!rn) return false;
+        const sameName = rn === normName || (rn.length > 4 && normName.includes(rn)) || (normName.length > 4 && rn.includes(normName));
+        const sameBrand = !brand || !r.brand || r.brand.toLowerCase() === brand.toLowerCase();
+        return sameName && sameBrand;
+      });
+    }
+
+    async function handleOrderScreenshots(event) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = '';
+      if (!files.length) return;
+
+      const cfg = loadAiConfig();
+      if (!cfg.apiKey) {
+        openAiSettingsModal();
+        return;
+      }
+
+      const progBox = document.getElementById('importProgressBox');
+      const progTitle = document.getElementById('importProgressTitle');
+      const progSub = document.getElementById('importProgressSub');
+      const wrap = document.getElementById('importCandidatesWrap');
+
+      progBox.style.display = 'block';
+      wrap.style.display = 'none';
+      importCandidates = [];
+
+      const seenBatchKeys = new Set();
+
+      try {
+        for (let fIdx = 0; fIdx < files.length; fIdx++) {
+          progTitle.textContent = `正在处理第 ${fIdx + 1}/${files.length} 张订单截图...`;
+          const slices = await loadImageSlicesForOcr(files[fIdx]);
+
+          for (let sIdx = 0; sIdx < slices.length; sIdx++) {
+            progSub.textContent = slices.length > 1
+              ? `检测到长截屏，正在联网识别第 ${sIdx + 1}/${slices.length} 段 (${cfg.model})...`
+              : `正在使用 ${cfg.model} 联网提取品牌、品名、价格与商品图...`;
+
+            const parsed = await callVisionAiForSlice(cfg, slices[sIdx].dataUrl);
+            const items = Array.isArray(parsed.items) ? parsed.items : [];
+
+            for (const raw of items) {
+              const cleanName = String(raw.name || '').trim();
+              if (!cleanName) continue;
+              const cleanBrand = String(raw.brand || '').trim();
+              const dedupKey = `${cleanBrand}|${cleanName}`.toLowerCase();
+              if (seenBatchKeys.has(dedupKey)) continue;
+              seenBatchKeys.add(dedupKey);
+
+              const croppedThumb = cropThumbnailFromCanvas(slices[sIdx].canvas, raw.thumb_box);
+              const dup = isLikelyDuplicateRecord(cleanBrand, cleanName);
+              const isSticker = raw.is_sticker !== false;
+
+              importCandidates.push({
+                tempId: 'cand_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                checked: isSticker && !dup,
+                dupWarning: dup,
+                isSticker,
+                brand: cleanBrand,
+                name: cleanName,
+                price: raw.price !== undefined && raw.price !== null && !isNaN(Number(raw.price)) ? Number(raw.price) : '',
+                orderDate: /^\d{4}-\d{2}-\d{2}$/.test(raw.order_date || '') ? raw.order_date : getTodayStr(),
+                tags: Array.isArray(raw.tags) ? raw.tags.filter(Boolean).slice(0, 4) : [],
+                notes: ['抖音商城截图导入', raw.spec_notes ? `规格：${raw.spec_notes}` : ''].filter(Boolean).join(' · '),
+                thumb: croppedThumb || slices[sIdx].dataUrl
+              });
+            }
+          }
+        }
+
+        progBox.style.display = 'none';
+        if (!importCandidates.length) {
+          showToast('未在截图中识别到订单商品，请换清晰订单截图重试');
+          return;
+        }
+        renderImportCandidates();
+        wrap.style.display = 'block';
+        showToast(`✨ 成功识别出 ${importCandidates.length} 款商品！`);
+      } catch (err) {
+        progBox.style.display = 'none';
+        showToast('识别出错：' + err.message);
+      }
+    }
+
+    function renderImportCandidates() {
+      const checkedCount = importCandidates.filter(c => c.checked).length;
+      document.getElementById('importSummaryText').textContent =
+        `共识别到 ${importCandidates.length} 款 · 已勾选 ${checkedCount} 款`;
+      const btn = document.getElementById('confirmBatchImportBtn');
+      btn.disabled = checkedCount === 0;
+      btn.textContent = `✨ 一键导入选中的 ${checkedCount} 款贴纸`;
+
+      document.getElementById('importCandidatesList').innerHTML = importCandidates.map((c, idx) => `
+        <div class="candidate-card ${c.checked ? '' : 'unchecked'}">
+          <input type="checkbox" class="candidate-check" ${c.checked ? 'checked' : ''} onchange="toggleCandidateCheck(${idx}, this.checked)" />
+          <div class="candidate-thumb" onclick="openLightbox('${c.thumb}')">
+            <img src="${c.thumb}" alt="商品缩略图" />
+          </div>
+          <div class="candidate-fields">
+            ${c.dupWarning ? `<span class="dup-warn">⚠️ 收纳柜中可能已有同款，默认未勾选</span>` : ''}
+            ${!c.isSticker ? `<span class="dup-warn">💡 非贴纸类商品，默认未勾选</span>` : ''}
+            <input type="text" class="candidate-inline-input" style="font-weight:650;" value="${escapeHtml(c.name)}" placeholder="品名" oninput="importCandidates[${idx}].name = this.value" />
+            <div class="candidate-row-split">
+              <input type="text" class="candidate-inline-input" value="${escapeHtml(c.brand)}" placeholder="品牌 / 店铺" oninput="importCandidates[${idx}].brand = this.value" />
+              <input type="number" step="0.01" class="candidate-inline-input" value="${c.price !== '' ? c.price : ''}" placeholder="¥ 价格" oninput="importCandidates[${idx}].price = this.value === '' ? '' : Number(this.value)" />
+            </div>
+            <input type="text" class="candidate-inline-input" style="color:var(--ink-secondary);" value="${escapeHtml(c.notes)}" placeholder="规格与备注" oninput="importCandidates[${idx}].notes = this.value" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCandidateCheck(idx, val) {
+      importCandidates[idx].checked = val;
+      renderImportCandidates();
+    }
+
+    function toggleSelectAllCandidates() {
+      const allChecked = importCandidates.every(c => c.checked);
+      importCandidates.forEach(c => { c.checked = !allChecked; });
+      renderImportCandidates();
+    }
+
+    async function confirmBatchOrderImport() {
+      const chosen = importCandidates.filter(c => c.checked && c.name.trim());
+      if (!chosen.length) return;
+
+      for (const c of chosen) {
+        const rec = {
+          id: 'stk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          status: importTargetMode,
+          name: c.name.trim(),
+          brand: c.brand.trim(),
+          price: c.price !== '' ? Number(c.price) : '',
+          recordDate: c.orderDate || getTodayStr(),
+          releaseDate: '',
+          craftStatus: 'todo',
+          tags: c.tags || [],
+          notes: c.notes.trim(),
+          photos: c.thumb ? [c.thumb] : [],
+          seededDate: importTargetMode === 'wishlist' ? (c.orderDate || getTodayStr()) : null,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        await putRecord(rec);
+      }
+
+      importCandidates = [];
+      document.getElementById('importCandidatesWrap').style.display = 'none';
+      closeModal('orderImportModal');
+      renderAll();
+      switchTab(importTargetMode);
+      showToast(`🎉 成功导入 ${chosen.length} 款抖音订单贴纸！`);
+    }
+
+    // =========================================================
+    // Date Utilities
+    // =========================================================
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysStr(offsetDays) {
+      const dt = new Date();
+      dt.setDate(dt.getDate() + offsetDays);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function diffDaysFromToday(dateStr) {
+      if (!dateStr) return null;
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3) return null;
+      const target = new Date(parts[0], parts[1] - 1, parts[2]);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target - today) / 86400000);
+    }
+
+    function formatFriendlyDate(dateStr) {
+      if (!dateStr) return '未设日期';
+      const diff = diffDaysFromToday(dateStr);
+      const parts = dateStr.split('-');
+      const md = parts.length === 3 ? `${Number(parts[1])}月${Number(parts[2])}日` : dateStr;
+      const weekMap = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const wk = isNaN(dt.getTime()) ? '' : ` · ${weekMap[dt.getDay()]}`;
+      if (diff === 0) return `今天 · ${md}${wk}`;
+      if (diff === -1) return `昨天 · ${md}${wk}`;
+      if (diff === 1) return `明天 · ${md}${wk}`;
+      return `${parts[0] !== String(new Date().getFullYear()) ? parts[0] + '年' : ''}${md}${wk}`;
+    }
+
+    function getReleaseBadgeInfo(releaseDate) {
+      if (!releaseDate) return null;
+      const diff = diffDaysFromToday(releaseDate);
+      const shortMd = releaseDate.slice(5).replace('-', '.');
+      if (diff === 0) return { cls: 'hot', text: `🔥 今日开售 (${shortMd})`, urgent: true, diff };
+      if (diff === 1) return { cls: 'hot', text: `⏰ 明日上新 (${shortMd})`, urgent: true, diff };
+      if (diff > 1 && diff <= 7) return { cls: 'upcoming', text: `📅 ${shortMd} 上新 (剩${diff}天)`, urgent: true, diff };
+      if (diff > 7) return { cls: 'normal', text: `🗓️ ${shortMd} 上新`, urgent: false, diff };
+      return { cls: 'normal', text: `🛍️ ${shortMd} 已上新`, urgent: false, diff };
+    }
+
+    // =========================================================
+    // Dual-Engine Storage (IndexedDB + localStorage fallback)
+    // =========================================================
+    function openDatabase() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) { resolve(null); return; }
+        try {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function loadAllRecords() {
+      if (dbInstance) {
+        return new Promise((resolve) => {
+          try {
+            const tx = dbInstance.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve(loadFallbackRecords());
+          } catch (e) {
+            resolve(loadFallbackRecords());
+          }
+        });
+      }
+      return loadFallbackRecords();
+    }
+
+    function loadFallbackRecords() {
+      try {
+        const raw = localStorage.getItem(LS_FALLBACK_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function saveFallbackRecords(records) {
+      try { localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(records)); } catch (e) {}
+    }
+
+    async function putRecord(record) {
+      const idx = allRecords.findIndex(r => r.id === record.id);
+      if (idx >= 0) allRecords[idx] = record;
+      else allRecords.push(record);
+
+      if (dbInstance) {
+        await new Promise((resolve) => {
+          try {
+            const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(record);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => { saveFallbackRecords(allRecords); resolve(); };
+          } catch (e) { saveFallbackRecords(allRecords); resolve(); }
+        });
+      } else {
+        saveFallbackRecords(allRecords);
+      }
+    }
+
+    async function deleteRecordById(id) {
+      allRecords = allRecords.filter(r => r.id !== id);
+      if (dbInstance) {
+        await new Promise((resolve) => {
+          try {
+            const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).delete(id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => { saveFallbackRecords(allRecords); resolve(); };
+          } catch (e) { saveFallbackRecords(allRecords); resolve(); }
+        });
+      } else {
+        saveFallbackRecords(allRecords);
+      }
+    }
+
+    // =========================================================
+    // Photo Compression for Manual Camera / Gallery Uploads
+    // =========================================================
+    function compressImageFile(file, maxSide = 1280, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+              else { w = Math.round((w * maxSide) / h); h = maxSide; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoFiles(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      showToast('正在优化照片清晰度...');
+      for (const f of files) {
+        try {
+          const dataUrl = await compressImageFile(f);
+          editorPhotos.push(dataUrl);
+        } catch (err) {
+          showToast('有照片读取失败，请重试');
+        }
+      }
+      event.target.value = '';
+      renderEditorPhotos();
+      showToast(`已添加 ${files.length} 张照片`);
+    }
+
+    function renderEditorPhotos() {
+      const strip = document.getElementById('editorPhotoStrip');
+      if (!editorPhotos.length) { strip.innerHTML = ''; return; }
+      strip.innerHTML = editorPhotos.map((src, i) => `
+        <div class="preview-item" onclick="setEditorCoverPhoto(${i})" title="点击设为封面">
+          <img src="${src}" alt="贴纸图" />
+          ${i === 0 ? '<span class="preview-cover-tag">封面</span>' : ''}
+          <button type="button" class="preview-del" onclick="event.stopPropagation();removeEditorPhoto(${i})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function setEditorCoverPhoto(idx) {
+      if (idx <= 0 || idx >= editorPhotos.length) return;
+      const [picked] = editorPhotos.splice(idx, 1);
+      editorPhotos.unshift(picked);
+      renderEditorPhotos();
+      showToast('已设为首图封面');
+    }
+
+    function removeEditorPhoto(idx) {
+      editorPhotos.splice(idx, 1);
+      renderEditorPhotos();
+    }
+
+    // =========================================================
+    // Rendering & UI Updates
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      updateOnlineBadge();
+      updateHeaderPills();
+      renderOwnedTab();
+      renderWishlistTab();
+      renderStatsTab();
+    }
+
+    function updateHeaderPills() {
+      const owned = allRecords.filter(r => r.status === 'owned');
+      const wish = allRecords.filter(r => r.status === 'wishlist');
+      document.getElementById('headerOwnedPill').textContent = `收纳 ${owned.length}`;
+
+      const urgentDrops = wish.filter(r => {
+        const info = getReleaseBadgeInfo(r.releaseDate);
+        return info && info.urgent;
+      });
+      const dropPill = document.getElementById('headerDropPill');
+      if (urgentDrops.length > 0) {
+        dropPill.style.display = 'inline-block';
+        dropPill.textContent = `🔥 ${urgentDrops.length}款上新`;
+      } else {
+        dropPill.style.display = 'none';
+      }
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-pane').forEach(el => {
+        el.classList.toggle('active', el.id === `tab-${tab}`);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ----- TAB 1: OWNED -----
+    function onOwnedSearch(val) {
+      ownedSearchQuery = val.trim().toLowerCase();
+      document.getElementById('ownedSearchClear').style.display = ownedSearchQuery ? 'flex' : 'none';
+      renderOwnedTab();
+    }
+
+    function clearOwnedSearch() {
+      document.getElementById('ownedSearchInput').value = '';
+      onOwnedSearch('');
+    }
+
+    function toggleGridCol() {
+      singleColMode = !singleColMode;
+      document.getElementById('gridToggleBtn').classList.toggle('active', singleColMode);
+      renderOwnedTab();
+    }
+
+    function setOwnedCraftFilter(craft) {
+      ownedCraftFilter = craft;
+      document.querySelectorAll('#ownedStatusChips .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.status === craft);
+      });
+      renderOwnedTab();
+    }
+
+    function toggleOwnedBrandFilter(brand) {
+      ownedBrandFilter = ownedBrandFilter === brand ? '' : brand;
+      renderOwnedTab();
+    }
+
+    function toggleOwnedTagFilter(tag) {
+      ownedTagFilter = ownedTagFilter === tag ? '' : tag;
+      renderOwnedTab();
+    }
+
+    function renderOwnedTab() {
+      const ownedAll = allRecords
+        .filter(r => r.status === 'owned')
+        .sort((a, b) => (b.recordDate || '').localeCompare(a.recordDate || '') || b.createdAt - a.createdAt);
+
+      const brands = [...new Set(ownedAll.map(r => r.brand).filter(Boolean))];
+      const tags = [...new Set(ownedAll.flatMap(r => r.tags || []).filter(Boolean))];
+      const dynEl = document.getElementById('ownedDynamicChips');
+      const chipsHtml = [
+        ...brands.map(b => `<button class="filter-chip brand-chip ${ownedBrandFilter === b ? 'active' : ''}" onclick="toggleOwnedBrandFilter('${escapeHtml(b)}')">🏷️ ${escapeHtml(b)}</button>`),
+        ...tags.map(t => `<button class="filter-chip tag-chip ${ownedTagFilter === t ? 'active' : ''}" onclick="toggleOwnedTagFilter('${escapeHtml(t)}')">#${escapeHtml(t)}</button>`)
+      ].join('');
+      dynEl.innerHTML = chipsHtml;
+      dynEl.style.display = chipsHtml ? 'flex' : 'none';
+
+      const filtered = ownedAll.filter(r => {
+        if (ownedCraftFilter !== 'all' && (r.craftStatus || 'todo') !== ownedCraftFilter) return false;
+        if (ownedBrandFilter && r.brand !== ownedBrandFilter) return false;
+        if (ownedTagFilter && !(r.tags || []).includes(ownedTagFilter)) return false;
+        if (ownedSearchQuery) {
+          const hay = [r.name, r.brand, r.notes, ...(r.tags || [])].join(' ').toLowerCase();
+          if (!hay.includes(ownedSearchQuery)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('ownedListContainer');
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🏡</div>
+            <h4>${ownedAll.length ? '没有找到匹配的造景贴纸' : '收纳柜还是空的哟'}</h4>
+            <p>${ownedAll.length ? '试试切换筛选标签或清空搜索词' : '可以点上方「抖音订单截图导入」一键录入以前买的，或点底部「＋」拍照上传！'}</p>
+            ${!ownedAll.length ? `
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn-convert" style="padding:9px 16px;font-size:13px;" onclick="openEditor('owned')">📷 拍照录贴纸</button>
+                <button class="btn-convert" style="padding:9px 16px;font-size:13px;background:#EFEBF7;color:#5B4886;" onclick="openOrderImportModal('owned')">🛍️ 导抖音订单截图</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+        return;
+      }
+
+      const craftLabelMap = {
+        todo: { cls: 'craft-todo', text: '📦 待拼' },
+        doing: { cls: 'craft-doing', text: '✂️ 拼贴中' },
+        done: { cls: 'craft-done', text: '✨ 已拼完' }
+      };
+
+      container.innerHTML = `
+        <div class="sticker-grid ${singleColMode ? 'single-col' : ''}">
+          ${filtered.map(item => {
+            const photos = item.photos || [];
+            const craft = craftLabelMap[item.craftStatus || 'todo'] || craftLabelMap.todo;
+            const priceHtml = item.price !== '' && item.price !== undefined ? `<span class="price-label">¥${Number(item.price).toFixed(1)}</span>` : '';
+            return `
+              <article class="sticker-card" onclick="openDetail('${item.id}')">
+                <div class="card-thumb">
+                  ${photos.length
+                    ? `<img src="${photos[0]}" alt="${escapeHtml(item.name)}" loading="lazy" />`
+                    : `<div class="placeholder-art"><span class="emoji">🖼️</span><span>暂无实拍图</span></div>`
+                  }
+                  <span class="craft-badge ${craft.cls}">${craft.text}</span>
+                  ${photos.length > 1 ? `<span class="photo-count-badge">1/${photos.length}</span>` : ''}
+                </div>
+                <div class="card-body">
+                  <div class="card-brand-row">
+                    <span class="brand-badge">${escapeHtml(item.brand || '未填品牌')}</span>
+                    ${priceHtml}
+                  </div>
+                  <h3 class="card-title">${escapeHtml(item.name)}</h3>
+                  ${(item.tags && item.tags.length)
+                    ? `<div class="card-tags">${item.tags.slice(0, 3).map(t => `<span class="mini-tag">#${escapeHtml(t)}</span>`).join('')}</div>`
+                    : ''
+                  }
+                  ${item.notes ? `<p class="card-note">${escapeHtml(item.notes)}</p>` : ''}
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // ----- TAB 2: WISHLIST TIMELINE -----
+    function onWishSearch(val) {
+      wishSearchQuery = val.trim().toLowerCase();
+      document.getElementById('wishSearchClear').style.display = wishSearchQuery ? 'flex' : 'none';
+      renderWishlistTab();
+    }
+
+    function clearWishSearch() {
+      document.getElementById('wishSearchInput').value = '';
+      onWishSearch('');
+    }
+
+    function setWishSort(mode) {
+      wishSortMode = mode;
+      document.querySelectorAll('#wishSortChips .filter-chip').forEach(b => {
+        b.classList.toggle('active', b.dataset.sort === mode);
+      });
+      renderWishlistTab();
+    }
+
+    function toggleWishBrandFilter(brand) {
+      wishBrandFilter = wishBrandFilter === brand ? '' : brand;
+      renderWishlistTab();
+    }
+
+    function renderWishlistTab() {
+      document.getElementById('todayDateHint').textContent = `${formatFriendlyDate(getTodayStr())} · 随时记下今天想买的款`;
+
+      const wishAll = allRecords.filter(r => r.status === 'wishlist');
+
+      const upcomingItems = wishAll
+        .filter(r => r.releaseDate)
+        .map(r => ({ item: r, badge: getReleaseBadgeInfo(r.releaseDate) }))
+        .filter(x => x.badge && x.badge.diff >= -1 && x.badge.diff <= 14)
+        .sort((a, b) => a.badge.diff - b.badge.diff);
+
+      const bannerWrap = document.getElementById('upcomingBannerWrap');
+      if (upcomingItems.length > 0) {
+        bannerWrap.innerHTML = `
+          <div class="upcoming-banner">
+            <div class="upcoming-header">
+              <h3>⏰ 上新 / 开售蹲守提醒 (${upcomingItems.length})</h3>
+              <span style="font-size:11px;color:#B65D28;">点卡片看详情</span>
+            </div>
+            <div class="upcoming-list">
+              ${upcomingItems.map(({ item, badge }) => `
+                <div class="upcoming-item" onclick="openDetail('${item.id}')">
+                  <div class="upcoming-thumb">
+                    ${(item.photos && item.photos.length) ? `<img src="${item.photos[0]}" alt="" />` : '🎁'}
+                  </div>
+                  <div class="upcoming-meta">
+                    <span class="upcoming-countdown ${badge.diff > 1 ? 'soon' : ''}">${badge.text}</span>
+                    <div class="upcoming-name">${escapeHtml(item.name)}</div>
+                    <div class="upcoming-brand">${escapeHtml(item.brand || '待定品牌')}${item.price ? ` · ¥${Number(item.price).toFixed(1)}` : ''}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        bannerWrap.innerHTML = '';
+      }
+
+      const wishBrands = [...new Set(wishAll.map(r => r.brand).filter(Boolean))];
+      const wishDynEl = document.getElementById('wishDynamicChips');
+      wishDynEl.innerHTML = wishBrands.map(b =>
+        `<button class="filter-chip brand-chip ${wishBrandFilter === b ? 'active' : ''}" onclick="toggleWishBrandFilter('${escapeHtml(b)}')">🏷️ ${escapeHtml(b)}</button>`
+      ).join('');
+      wishDynEl.style.display = wishBrands.length ? 'flex' : 'none';
+
+      const filtered = wishAll.filter(r => {
+        if (wishBrandFilter && r.brand !== wishBrandFilter) return false;
+        if (wishSearchQuery) {
+          const hay = [r.name, r.brand, r.notes, r.releaseDate, ...(r.tags || [])].join(' ').toLowerCase();
+          if (!hay.includes(wishSearchQuery)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('wishlistContainer');
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🌱</div>
+            <h4>${wishAll.length ? '没有匹配的想买记录' : '还没有种草时间线记录'}</h4>
+            <p>每天看到好看的造景贴纸或新品预告（比如 12.26 上新），随手记在这里，形成你的专属种草时间轴！</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (wishSortMode === 'release') {
+        const sorted = [...filtered].sort((a, b) => {
+          if (a.releaseDate && !b.releaseDate) return -1;
+          if (!a.releaseDate && b.releaseDate) return 1;
+          if (a.releaseDate && b.releaseDate) return a.releaseDate.localeCompare(b.releaseDate);
+          return (b.recordDate || '').localeCompare(a.recordDate || '');
+        });
+        container.innerHTML = `<div class="wishlist-stack">${sorted.map(renderWishCardHtml).join('')}</div>`;
+        return;
+      }
+
+      const groupsMap = new Map();
+      const sortedBySeed = [...filtered].sort((a, b) =>
+        (b.recordDate || '').localeCompare(a.recordDate || '') || b.createdAt - a.createdAt
+      );
+      for (const item of sortedBySeed) {
+        const d = item.recordDate || getTodayStr();
+        if (!groupsMap.has(d)) groupsMap.set(d, []);
+        groupsMap.get(d).push(item);
+      }
+
+      let html = '';
+      for (const [dateKey, items] of groupsMap.entries()) {
+        const dayTotal = items.reduce((acc, cur) => acc + (Number(cur.price) || 0), 0);
+        html += `
+          <div class="timeline-day-group">
+            <div class="timeline-dot"></div>
+            <div class="timeline-day-header">
+              <span class="timeline-date-title">${formatFriendlyDate(dateKey)}</span>
+              <span class="timeline-day-sum">种草 ${items.length} 款${dayTotal > 0 ? ` · 预估 ¥${dayTotal.toFixed(1)}` : ''}</span>
+            </div>
+            <div class="wishlist-stack">
+              ${items.map(renderWishCardHtml).join('')}
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderWishCardHtml(item) {
+      const photos = item.photos || [];
+      const rel = getReleaseBadgeInfo(item.releaseDate);
+      return `
+        <article class="wish-card">
+          <div class="wish-card-main" onclick="openDetail('${item.id}')">
+            <div class="wish-thumb">
+              ${photos.length
+                ? `<img src="${photos[0]}" alt="${escapeHtml(item.name)}" loading="lazy" />`
+                : `<span style="font-size:26px;">🛍️</span>`
+              }
+            </div>
+            <div class="wish-info">
+              <div class="card-brand-row">
+                <span class="brand-badge">${escapeHtml(item.brand || '未填品牌')}</span>
+                ${item.price !== '' && item.price !== undefined ? `<span class="price-label">预估 ¥${Number(item.price).toFixed(1)}</span>` : ''}
+              </div>
+              <h3 class="card-title" style="font-size:14px;">${escapeHtml(item.name)}</h3>
+              ${rel ? `<span class="release-pill ${rel.cls}">${rel.text}</span>` : ''}
+              ${(item.tags && item.tags.length)
+                ? `<div class="card-tags">${item.tags.map(t => `<span class="mini-tag">#${escapeHtml(t)}</span>`).join('')}</div>`
+                : ''
+              }
+              ${item.notes ? `<p class="card-note">${escapeHtml(item.notes)}</p>` : ''}
+            </div>
+          </div>
+          <div class="wish-actions">
+            <span class="wish-added-hint">🌱 ${item.recordDate || ''} 种草</span>
+            <button type="button" class="btn-convert" onclick="openConvertModal('${item.id}')">
+              🎉 买到啦 · 转收纳
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // ----- TAB 3: STATS & BACKUP -----
+    function renderStatsTab() {
+      const owned = allRecords.filter(r => r.status === 'owned');
+      const wish = allRecords.filter(r => r.status === 'wishlist');
+
+      const ownedSpend = owned.reduce((s, r) => s + (Number(r.price) || 0), 0);
+      const wishBudget = wish.reduce((s, r) => s + (Number(r.price) || 0), 0);
+
+      document.getElementById('statOwnedSpend').textContent = `¥${ownedSpend.toFixed(2)}`;
+      document.getElementById('statOwnedCountSub').textContent = `共 ${owned.length} 款${owned.length ? ` · 均价 ¥${(ownedSpend / owned.length).toFixed(1)}` : ''}`;
+
+      document.getElementById('statWishBudget').textContent = `¥${wishBudget.toFixed(2)}`;
+      document.getElementById('statWishCountSub').textContent = `共 ${wish.length} 款待拔草`;
+
+      const doneCnt = owned.filter(r => r.craftStatus === 'done').length;
+      const doingCnt = owned.filter(r => r.craftStatus === 'doing').length;
+      const todoCnt = owned.length - doneCnt - doingCnt;
+      const rate = owned.length ? Math.round((doneCnt / owned.length) * 100) : 0;
+
+      document.getElementById('statCraftRate').textContent = `${rate}%`;
+      document.getElementById('progDone').style.width = owned.length ? `${(doneCnt / owned.length) * 100}%` : '0%';
+      document.getElementById('progDoing').style.width = owned.length ? `${(doingCnt / owned.length) * 100}%` : '0%';
+      document.getElementById('statCraftDetail').textContent = `✨ 已拼完 ${doneCnt} · ✂️ 拼贴中 ${doingCnt} · 📦 囤货待拼 ${todoCnt}`;
+
+      const brandMap = {};
+      for (const r of owned) {
+        const b = r.brand || '其他品牌';
+        if (!brandMap[b]) brandMap[b] = { count: 0, spend: 0 };
+        brandMap[b].count += 1;
+        brandMap[b].spend += Number(r.price) || 0;
+      }
+      const brandEntries = Object.entries(brandMap).sort((a, b) => b[1].count - a[1].count || b[1].spend - a[1].spend);
+      const rankEl = document.getElementById('brandRankList');
+      if (!brandEntries.length) {
+        rankEl.innerHTML = `<div style="font-size:12px;color:var(--ink-muted);">暂无收纳品牌数据</div>`;
+      } else {
+        const maxCnt = brandEntries[0][1].count;
+        rankEl.innerHTML = brandEntries.slice(0, 6).map(([name, info]) => `
+          <div class="brand-bar-row">
+            <div class="brand-bar-top">
+              <span style="font-weight:600;">${escapeHtml(name)}</span>
+              <span style="color:var(--ink-secondary);">${info.count} 款 · ¥${info.spend.toFixed(1)}</span>
+            </div>
+            <div class="brand-bar-bg">
+              <div class="brand-bar-fill" style="width:${Math.max(10, Math.round((info.count / maxCnt) * 100))}%"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const tagMap = {};
+      for (const r of allRecords) {
+        for (const t of (r.tags || [])) {
+          tagMap[t] = (tagMap[t] || 0) + 1;
+        }
+      }
+      const tagEntries = Object.entries(tagMap).sort((a, b) => b[1] - a[1]);
+      const tagEl = document.getElementById('tagStatsList');
+      tagEl.innerHTML = tagEntries.length
+        ? tagEntries.map(([t, c]) => `<span class="quick-pill">#${escapeHtml(t)} (${c})</span>`).join('')
+        : `<span style="font-size:12px;color:var(--ink-muted);">给贴纸打上标签后这里会统计你的偏好风格</span>`;
+    }
+
+    // =========================================================
+    // Editor Modal Logic
+    // =========================================================
+    function getKnownBrands() {
+      const userBrands = allRecords.map(r => r.brand).filter(Boolean);
+      return [...new Set([...userBrands, ...DEFAULT_BRANDS])].slice(0, 14);
+    }
+
+    function getKnownTags() {
+      const userTags = allRecords.flatMap(r => r.tags || []).filter(Boolean);
+      return [...new Set([...DEFAULT_TAGS, ...userTags, ...editorSelectedTags])];
+    }
+
+    function openEditor(defaultMode, editRecordId) {
+      editingId = editRecordId || null;
+      const existing = editingId ? allRecords.find(r => r.id === editingId) : null;
+
+      if (existing) {
+        document.getElementById('editorTitle').textContent = '编辑贴纸信息';
+        editorMode = existing.status;
+        editorPhotos = [...(existing.photos || [])];
+        editorCraft = existing.craftStatus || 'todo';
+        editorSelectedTags = new Set(existing.tags || []);
+
+        document.getElementById('fieldName').value = existing.name || '';
+        document.getElementById('fieldBrand').value = existing.brand || '';
+        document.getElementById('fieldPrice').value = existing.price !== undefined && existing.price !== '' ? existing.price : '';
+        document.getElementById('fieldRecordDate').value = existing.recordDate || getTodayStr();
+        document.getElementById('fieldReleaseDate').value = existing.releaseDate || '';
+        document.getElementById('fieldNotes').value = existing.notes || '';
+      } else {
+        document.getElementById('editorTitle').textContent = '记录造景贴纸';
+        editorMode = defaultMode || (activeTab === 'wishlist' ? 'wishlist' : 'owned');
+        editorPhotos = [];
+        editorCraft = 'todo';
+        editorSelectedTags = new Set();
+
+        document.getElementById('fieldName').value = '';
+        document.getElementById('fieldBrand').value = '';
+        document.getElementById('fieldPrice').value = '';
+        document.getElementById('fieldRecordDate').value = getTodayStr();
+        document.getElementById('fieldReleaseDate').value = '';
+        document.getElementById('fieldNotes').value = '';
+      }
+
+      setEditorMode(editorMode);
+      renderEditorPhotos();
+      renderBrandQuickPills();
+      renderEditorTagPills();
+      selectEditorCraft(editorCraft);
+
+      document.getElementById('editorModal').classList.add('open');
+    }
+
+    function setEditorMode(mode) {
+      editorMode = mode;
+      document.getElementById('modeBtnOwned').classList.toggle('active', mode === 'owned');
+      document.getElementById('modeBtnWishlist').classList.toggle('active', mode === 'wishlist');
+
+      document.getElementById('priceLabel').textContent = mode === 'owned' ? '入手价格 (¥)' : '预估价格 (¥)';
+      document.getElementById('recordDateLabel').textContent = mode === 'owned' ? '收纳日期' : '种草日期';
+      document.getElementById('ownedCraftGroup').style.display = mode === 'owned' ? 'block' : 'none';
+      document.getElementById('wishReleaseGroup').style.display = mode === 'wishlist' ? 'block' : 'none';
+    }
+
+    function renderBrandQuickPills() {
+      const brands = getKnownBrands();
+      const cur = document.getElementById('fieldBrand').value.trim();
+      document.getElementById('brandQuickPills').innerHTML = brands.map(b =>
+        `<button type="button" class="quick-pill ${cur === b ? 'selected' : ''}" onclick="pickQuickBrand('${escapeHtml(b)}')">${escapeHtml(b)}</button>`
+      ).join('');
+    }
+
+    function pickQuickBrand(brand) {
+      document.getElementById('fieldBrand').value = brand;
+      renderBrandQuickPills();
+    }
+
+    function selectEditorCraft(craft) {
+      editorCraft = craft;
+      document.querySelectorAll('#craftSelectPills .quick-pill').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.craft === craft);
+      });
+    }
+
+    function setQuickReleaseDate(offset) {
+      document.getElementById('fieldReleaseDate').value = addDaysStr(offset);
+    }
+
+    function setFixedReleaseDate(dateStr) {
+      document.getElementById('fieldReleaseDate').value = dateStr;
+    }
+
+    function renderEditorTagPills() {
+      const tags = getKnownTags();
+      document.getElementById('editorTagPills').innerHTML = tags.map(t =>
+        `<button type="button" class="quick-pill ${editorSelectedTags.has(t) ? 'selected' : ''}" onclick="toggleEditorTag('${escapeHtml(t)}')">#${escapeHtml(t)}</button>`
+      ).join('');
+    }
+
+    function toggleEditorTag(tag) {
+      if (editorSelectedTags.has(tag)) editorSelectedTags.delete(tag);
+      else editorSelectedTags.add(tag);
+      renderEditorTagPills();
+    }
+
+    function addCustomTag() {
+      const inp = document.getElementById('customTagInput');
+      const val = inp.value.trim().replace(/^#/, '');
+      if (!val) return;
+      editorSelectedTags.add(val);
+      inp.value = '';
+      renderEditorTagPills();
+    }
+
+    async function saveStickerRecord() {
+      const name = document.getElementById('fieldName').value.trim();
+      if (!name) {
+        showToast('请填写贴纸品名哟 ✨');
+        document.getElementById('fieldName').focus();
+        return;
+      }
+
+      const brand = document.getElementById('fieldBrand').value.trim();
+      const priceRaw = document.getElementById('fieldPrice').value.trim();
+      const price = priceRaw !== '' ? Number(priceRaw) : '';
+      const recordDate = document.getElementById('fieldRecordDate').value || getTodayStr();
+      const releaseDate = editorMode === 'wishlist' ? document.getElementById('fieldReleaseDate').value : '';
+      const notes = document.getElementById('fieldNotes').value.trim();
+
+      const prev = editingId ? allRecords.find(r => r.id === editingId) : null;
+      const record = {
+        id: editingId || ('stk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+        status: editorMode,
+        name,
+        brand,
+        price,
+        recordDate,
+        releaseDate,
+        craftStatus: editorMode === 'owned' ? editorCraft : 'todo',
+        tags: Array.from(editorSelectedTags),
+        notes,
+        photos: [...editorPhotos],
+        seededDate: prev ? prev.seededDate : (editorMode === 'wishlist' ? recordDate : null),
+        createdAt: prev ? prev.createdAt : Date.now(),
+        updatedAt: Date.now()
+      };
+
+      await putRecord(record);
+      closeModal('editorModal');
+      renderAll();
+      if (!editingId) switchTab(editorMode);
+      if (currentDetailId === record.id) openDetail(record.id);
+      showToast(editingId ? '已更新贴纸信息 ✨' : (editorMode === 'owned' ? '已收入我的收纳柜 📦' : '已加入想买时间线 🌱'));
+    }
+
+    // =========================================================
+    // Detail View & Quick Craft Status Update
+    // =========================================================
+    function openDetail(id) {
+      const item = allRecords.find(r => r.id === id);
+      if (!item) return;
+      currentDetailId = id;
+      currentDetailPhotoIdx = 0;
+      renderDetailContent(item);
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function renderDetailContent(item) {
+      document.getElementById('detailSheetTitle').textContent = item.status === 'owned' ? '📦 收纳贴纸详情' : '🌱 想买种草详情';
+      const photos = item.photos || [];
+      const activePhoto = photos[currentDetailPhotoIdx] || '';
+      const rel = item.status === 'wishlist' ? getReleaseBadgeInfo(item.releaseDate) : null;
+
+      let galleryHtml = '';
+      if (photos.length > 0) {
+        galleryHtml = `
+          <div class="detail-gallery" onclick="openLightbox('${activePhoto}')">
+            <img src="${activePhoto}" alt="${escapeHtml(item.name)}" />
+            <span class="photo-count-badge">点击放大 · ${currentDetailPhotoIdx + 1}/${photos.length}</span>
+          </div>
+          ${photos.length > 1 ? `
+            <div class="detail-thumbs">
+              ${photos.map((p, idx) => `<img src="${p}" class="${idx === currentDetailPhotoIdx ? 'active' : ''}" onclick="switchDetailPhoto(${idx})" />`).join('')}
+            </div>
+          ` : ''}
+        `;
+      } else {
+        galleryHtml = `
+          <div class="detail-gallery" style="aspect-ratio:16/9;">
+            <div class="placeholder-art">
+              <span class="emoji">📷</span>
+              <span>还没有上传照片，点击下方编辑可随时补拍实拍图</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const craftSection = item.status === 'owned' ? `
+        <div style="margin:12px 0;padding:11px;background:var(--bg-elevated);border-radius:12px;border:1px solid var(--border);">
+          <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:7px;font-weight:600;">拼贴进度（点击一键切换）</div>
+          <div class="quick-pills">
+            <button class="quick-pill ${(item.craftStatus || 'todo') === 'todo' ? 'selected' : ''}" onclick="quickChangeCraft('${item.id}','todo')">📦 囤货待拼</button>
+            <button class="quick-pill ${item.craftStatus === 'doing' ? 'selected' : ''}" onclick="quickChangeCraft('${item.id}','doing')">✂️ 拼贴中</button>
+            <button class="quick-pill ${item.craftStatus === 'done' ? 'selected' : ''}" onclick="quickChangeCraft('${item.id}','done')">✨ 已拼完</button>
+          </div>
+        </div>
+      ` : '';
+
+      const journeyBadge = (item.status === 'owned' && item.seededDate)
+        ? `<div style="margin-top:8px;padding:7px 10px;border-radius:9px;background:var(--green-soft);color:var(--green);font-size:12px;">🌱 ${item.seededDate} 种草 → 🎉 ${item.recordDate} 拔草入库</div>`
+        : '';
+
+      document.getElementById('detailSheetBody').innerHTML = `
+        ${galleryHtml}
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <span class="brand-badge" style="font-size:12px;padding:3px 10px;">🏷️ ${escapeHtml(item.brand || '未填品牌')}</span>
+          ${item.price !== '' && item.price !== undefined ? `<span style="font-size:18px;font-weight:750;color:var(--primary);">¥${Number(item.price).toFixed(2)}</span>` : ''}
+        </div>
+        <h2 style="margin:4px 0 8px;font-size:18px;">${escapeHtml(item.name)}</h2>
+        ${rel ? `<div style="margin-bottom:8px;"><span class="release-pill ${rel.cls}">${rel.text}</span></div>` : ''}
+        <div style="font-size:12px;color:var(--ink-muted);margin-bottom:8px;">
+          ${item.status === 'owned' ? `📅 收纳/下单日期：${item.recordDate || '未记录'}` : `🌱 种草日期：${item.recordDate || '未记录'}`}
+        </div>
+        ${journeyBadge}
+        ${(item.tags && item.tags.length)
+          ? `<div class="quick-pills" style="margin:10px 0;">${item.tags.map(t => `<span class="mini-tag" style="font-size:12px;padding:3px 9px;">#${escapeHtml(t)}</span>`).join('')}</div>`
+          : ''
+        }
+        ${craftSection}
+        <div style="margin-top:10px;padding:12px;background:var(--bg-elevated);border-radius:12px;border:1px solid var(--border);">
+          <div style="font-size:12px;font-weight:650;color:var(--ink-secondary);margin-bottom:4px;">📝 我的备注</div>
+          <div style="font-size:13px;color:var(--ink);white-space:pre-wrap;">${item.notes ? escapeHtml(item.notes) : '<span style="color:var(--ink-muted);">暂无备注</span>'}</div>
+        </div>
+        <div class="detail-actions-bar">
+          ${item.status === 'wishlist'
+            ? `<button class="btn-secondary" style="background:var(--green-soft);color:var(--green);border-color:#BFE0D4;" onclick="closeModal('detailModal');openConvertModal('${item.id}')">🎉 买到转收纳</button>`
+            : ''
+          }
+          <button class="btn-secondary" onclick="closeModal('detailModal');openEditor('${item.status}','${item.id}')">✏️ 编辑 / 补实拍图</button>
+          <button class="btn-danger" onclick="confirmDelete('${item.id}')">🗑️ 删除</button>
+        </div>
+      `;
+    }
+
+    function switchDetailPhoto(idx) {
+      currentDetailPhotoIdx = idx;
+      const item = allRecords.find(r => r.id === currentDetailId);
+      if (item) renderDetailContent(item);
+    }
+
+    async function quickChangeCraft(id, craft) {
+      const item = allRecords.find(r => r.id === id);
+      if (!item) return;
+      item.craftStatus = craft;
+      item.updatedAt = Date.now();
+      await putRecord(item);
+      renderDetailContent(item);
+      renderAll();
+      showToast('已更新拼贴状态 ✨');
+    }
+
+    async function confirmDelete(id) {
+      if (!confirm('确定要删除这条贴纸记录吗？')) return;
+      await deleteRecordById(id);
+      closeModal('detailModal');
+      renderAll();
+      showToast('已删除该条记录');
+    }
+
+    // =========================================================
+    // Convert Wishlist -> Owned
+    // =========================================================
+    function openConvertModal(id) {
+      const item = allRecords.find(r => r.id === id);
+      if (!item) return;
+      convertingId = id;
+      convertPhotos = [];
+      convertCraft = 'todo';
+
+      document.getElementById('convertItemSummary').textContent =
+        `即将把「${item.brand ? item.brand + ' · ' : ''}${item.name}」从想买时间线移入我的收纳柜，并保留你的种草纪念日期。`;
+      document.getElementById('convertPrice').value = item.price !== undefined && item.price !== '' ? item.price : '';
+      document.getElementById('convertDate').value = getTodayStr();
+      selectConvertCraft('todo');
+      renderConvertPhotos();
+
+      document.getElementById('convertModal').classList.add('open');
+    }
+
+    function selectConvertCraft(craft) {
+      convertCraft = craft;
+      document.querySelectorAll('#convertCraftPills .quick-pill').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.craft === craft);
+      });
+    }
+
+    async function handleConvertPhotos(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      showToast('正在处理实拍图...');
+      for (const f of files) {
+        try {
+          const dataUrl = await compressImageFile(f);
+          convertPhotos.push(dataUrl);
+        } catch (e) {}
+      }
+      event.target.value = '';
+      renderConvertPhotos();
+    }
+
+    function renderConvertPhotos() {
+      const strip = document.getElementById('convertPhotoStrip');
+      strip.innerHTML = convertPhotos.map((src, i) => `
+        <div class="preview-item">
+          <img src="${src}" alt="实拍图" />
+          <button type="button" class="preview-del" onclick="convertPhotos.splice(${i},1);renderConvertPhotos()">✕</button>
+        </div>
+      `).join('');
+    }
+
+    async function confirmConvertWishlist() {
+      const item = allRecords.find(r => r.id === convertingId);
+      if (!item) return;
+
+      const priceRaw = document.getElementById('convertPrice').value.trim();
+      item.seededDate = item.seededDate || item.recordDate || getTodayStr();
+      item.status = 'owned';
+      item.price = priceRaw !== '' ? Number(priceRaw) : item.price;
+      item.recordDate = document.getElementById('convertDate').value || getTodayStr();
+      item.craftStatus = convertCraft;
+      if (convertPhotos.length > 0) {
+        item.photos = [...convertPhotos, ...(item.photos || [])];
+      }
+      item.updatedAt = Date.now();
+
+      await putRecord(item);
+      closeModal('convertModal');
+      renderAll();
+      switchTab('owned');
+      showToast('🎉 拔草成功！已转入我的收纳柜');
+    }
+
+    // =========================================================
+    // Backup Export / Import & Demo Data
+    // =========================================================
+    function exportBackupJson() {
+      if (!allRecords.length) {
+        showToast('当前还没有贴纸记录可导出');
+        return;
+      }
+      const payload = JSON.stringify({
+        app: 'StickerPocket',
+        exportedAt: new Date().toISOString(),
+        count: allRecords.length,
+        records: allRecords
+      }, null, 2);
+      const filename = `贴纸小窝备份_${getTodayStr()}.json`;
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.saveJsonBackup === 'function') {
+        window.AndroidBridge.saveJsonBackup(filename, payload);
+        return;
+      }
+
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已生成备份文件，请妥善保存 📦');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const list = Array.isArray(parsed) ? parsed : (parsed.records || []);
+          if (!Array.isArray(list)) throw new Error('格式不正确');
+          for (const rec of list) {
+            if (rec && rec.id && rec.name) {
+              await putRecord(rec);
+            }
+          }
+          renderAll();
+          showToast(`成功恢复 ${list.length} 条贴纸记录 🎉`);
+        } catch (err) {
+          showToast('备份文件格式无法识别');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function makeSampleSvgDataUrl(bg1, bg2, emoji, title) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <rect width="500" height="500" fill="url(#g)"/>
+        <rect x="44" y="44" width="412" height="412" rx="34" fill="rgba(255,255,255,0.68)"/>
+        <text x="250" y="235" font-size="115" text-anchor="middle">${emoji}</text>
+        <text x="250" y="330" font-size="30" font-family="sans-serif" font-weight="bold" fill="#3A312B" text-anchor="middle">${title}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    async function loadDemoData() {
+      const today = getTodayStr();
+      const tomorrow = addDaysStr(1);
+      const demos = [
+        {
+          id: 'demo_owned_1',
+          status: 'owned',
+          name: '冬日热红酒烘焙小屋',
+          brand: '纸次方',
+          price: 19.8,
+          recordDate: today,
+          releaseDate: '',
+          craftStatus: 'done',
+          tags: ['温馨小屋', '冬日雪景', '甜品美食'],
+          notes: '抖音商城导入 · 暖光壁炉+面包柜细节超绝！（示例数据可随时删除）',
+          photos: [makeSampleSvgDataUrl('#FAD9C1', '#F6B89E', '🥐', '冬日烘焙小屋')],
+          createdAt: Date.now() - 3000,
+          updatedAt: Date.now()
+        },
+        {
+          id: 'demo_owned_2',
+          status: 'owned',
+          name: '江南烟雨客栈大号造景',
+          brand: '才芈文创',
+          price: 26.5,
+          recordDate: today,
+          releaseDate: '',
+          craftStatus: 'todo',
+          tags: ['古风中式', '特油亮膜'],
+          notes: '双层PET带定位线，留着假期慢慢拼！（示例数据可随时删除）',
+          photos: [makeSampleSvgDataUrl('#D4E8DF', '#A8CBB9', '🏮', '江南烟雨客栈')],
+          createdAt: Date.now() - 2000,
+          updatedAt: Date.now()
+        },
+        {
+          id: 'demo_wish_1',
+          status: 'wishlist',
+          name: '跨年烟火夜市格子间特辑',
+          brand: 'infeelme',
+          price: 22.0,
+          recordDate: today,
+          releaseDate: tomorrow,
+          craftStatus: 'todo',
+          tags: ['街景店铺', '格子间', '节日限定'],
+          notes: '12.26 晚上20:00准时蹲上新！前200名送限定贴纸收纳册（点击右下角可体验一键转收纳）',
+          photos: [makeSampleSvgDataUrl('#FDE8C8', '#F4C58D', '🎆', '12.26 跨年夜市特辑')],
+          seededDate: today,
+          createdAt: Date.now() - 1000,
+          updatedAt: Date.now()
+        }
+      ];
+
+      for (const d of demos) { await putRecord(d); }
+      renderAll();
+      switchTab('wishlist');
+      showToast('已载入 3 条示例贴纸（可在详情中随时删除）');
+    }
+
+    // =========================================================
+    // Modals, Lightbox, Toast & Android Hardware Back Support
+    // =========================================================
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function onBackdropClick(event, id) {
+      if (event.target.id === id) closeModal(id);
+    }
+
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    window.__handleAndroidBack = function() {
+      if (document.getElementById('lightbox').classList.contains('open')) {
+        closeLightbox();
+        return true;
+      }
+      for (const id of ['aiSettingsModal', 'orderImportModal', 'convertModal', 'editorModal', 'detailModal']) {
+        if (document.getElementById(id).classList.contains('open')) {
+          closeModal(id);
+          return true;
+        }
+      }
+      if (activeTab !== 'owned') {
+        switchTab('owned');
+        return true;
+      }
+      return false;
+    };
+
+    (async function init() {
+      dbInstance = await openDatabase();
+      allRecords = await loadAllRecords();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
