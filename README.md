@@ -1,8 +1,8 @@
 # 🏡 贴纸小窝 (Sticker Pocket) — OPPO Reno 12 联网版安卓工程
 
-> ### 📱 手机端直接下载安装
-> 1. **[👉 点击这里前往 Releases 页面下载安装包 (`sticker-pocket-oppo-v1.1.0.apk`)](../../releases/latest)**（展开页面下方 **Assets**，点击 `.apk` 文件即可直接下载安装到 OPPO Reno 12）。
-> 2. 或者点击仓库文件列表里的 `sticker-pocket-oppo.apk` → 点击右上角下载图标 (**Download raw file**)。
+> ### 📱 手机端一键下载安装（OPPO Reno 12）
+> 1. **[👉 点此直接下载安装包 (`sticker-pocket-oppo.apk` · 2.48 MB)](https://github.com/xinyueWuuuu/sticker-pocket/raw/main/sticker-pocket-oppo.apk)**（在手机浏览器登录你的 GitHub 账号后，点此链接即可直接触发 `.apk` 下载安装）。
+> 2. 或在上方文件列表中点开 `sticker-pocket-oppo.apk` → 点击 **View raw / Download raw file**。
 
 专为造景贴纸爱好者定制的手机收纳、每日种草时间线与**抖音商城订单截图联网一键导入** App。
 
